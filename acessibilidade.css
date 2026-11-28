@@ -22,7 +22,7 @@ input.peer:focus-visible + div{outline:3px solid #0f766e;outline-offset:2px}
 body .text-\[10px\]{font-size:.75rem}
 body .text-\[11px\]{font-size:.8125rem}
 button[class*="h-1"],a[class*="h-1"]{height:auto!important;min-height:3rem}
-body :is(button,a){overflow-wrap:anywhere}
+body :is(button,a){overflow-wrap:break-word}
 html[data-fs="large"] .grid-cols-3,html[data-fs="xl"] .grid-cols-3,
 html[data-fs="large"] .grid-cols-7,html[data-fs="xl"] .grid-cols-7{grid-template-columns:repeat(1,minmax(0,1fr))}
 html[data-fs="large"] .grid-cols-7,html[data-fs="xl"] .grid-cols-7{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -264,3 +264,23 @@ html.dark .a11y-note{color:#94a3b8}
 .a11y-foot{display:grid;gap:.6em;margin-top:1.2em}
 
 @media print{#a11y-fab,#a11y-panel,.skip-link,.help-btn,#toast-box{display:none!important}}
+
+/* ---------- tela de entrada no celular: tudo cabe e o botão Entrar aparece ---------- */
+@media(max-width:1023px){
+  .auth-brand{padding:10px 16px 12px!important}
+  .auth-panel{padding-top:12px!important;padding-bottom:20px!important}
+  .auth-panel .p-6{padding:16px!important}
+  .auth-panel [role="tablist"]{margin-bottom:14px!important}
+  .auth-panel h2.text-2xl{font-size:1.35rem!important;line-height:1.25!important}
+  .auth-panel .space-y-4>*+*{margin-top:.7rem!important}
+  .auth-panel .auth-input{height:3rem}
+  .auth-panel button[class*="h-14"]{min-height:3.25rem}
+  /* "Manter conectado" e "Esqueci minha senha": quebram de linha só entre os dois, nunca no meio das palavras */
+  .auth-panel .justify-between.gap-3{flex-wrap:wrap;row-gap:.35rem}
+  .auth-panel .justify-between.gap-3 :is(label,button){white-space:nowrap}
+}
+@media(max-width:1023px) and (max-height:820px){
+  .auth-brand p{display:none!important}
+  .auth-panel h2.text-2xl + p{display:none}
+  .auth-panel h2.text-2xl{margin-bottom:.75rem}
+}
