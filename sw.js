@@ -1,5 +1,5 @@
 // Arquivos estáticos em cache; Firebase sempre segue pela rede.
-const CACHE='cuidar-acessivel-v8';
+const CACHE='cuidar-acessivel-v9';
 const ASSETS=['./','./index.html','./style.css','./script.js','./tailwind-config.js','./firebase-config.js','./firebase-service.js','./cloud-store.mjs','./pin-service.js','./pin-core.mjs','./melhorias.js','./acessibilidade.js','./acessibilidade.css','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('cuidar-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
